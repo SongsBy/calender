@@ -1,4 +1,4 @@
-FROM ghcr.io/cirruslabs/flutter:3.38.7 AS frontend-build
+FROM ghcr.io/cirruslabs/flutter:3.44.0 AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -14,7 +14,7 @@ ARG API_URL=
 RUN flutter build web --release --dart-define=API_URL=${API_URL} --output /app/backend/app/frontend
 
 
-FROM python:3.14
+FROM python:3.15
 
 ENV PYTHONUNBUFFERED=1
 
